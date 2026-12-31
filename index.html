@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f5b">
+<meta name="description" content="Onde há? Encontra produtos, compara preços e descobre lojas perto de ti.">
+<title>Onde há? — Encontra. Compara. Compra.</title>
+<style>
+:root{--green:#087f5b;--green2:#0b9b70;--ink:#17231f;--muted:#68766f;--bg:#f5f8f6;--line:#e3ebe6;--white:#fff;--orange:#f2a93b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;letter-spacing:-.7px;color:var(--green)}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:21px}
+.location{font-size:12px;color:var(--muted);text-align:right}.location b{display:block;color:var(--ink);font-size:13px}
+main{max-width:1100px;margin:auto;padding:24px 18px 60px}
+.hero{background:linear-gradient(120deg,#075c45,#0a9b70);border-radius:22px;padding:26px;color:white;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.05;margin:0 0 12px;letter-spacing:-1.5px}.hero p{margin:0;color:#e1fff2;max-width:540px;line-height:1.55}
+.hero-art{font-size:82px;text-align:center;filter:drop-shadow(0 8px 12px #003d2d55)}
+.searchbox{display:flex;background:white;border-radius:14px;padding:6px;margin-top:20px;max-width:650px;box-shadow:0 8px 25px #003d2d22}
+.searchbox input{border:0;outline:0;min-width:0;flex:1;padding:12px;font-size:15px;color:var(--ink)}
+.searchbox button{border:0;border-radius:10px;background:#f4b544;color:#34250a;font-weight:800;padding:0 19px;cursor:pointer}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.sectionhead h2{font-size:21px;margin:0}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 8px}
+.chip{border:1px solid var(--line);background:white;border-radius:30px;padding:9px 14px;white-space:nowrap;font-size:13px;font-weight:650;color:#435149;cursor:pointer}
+.chip.active{background:#e1f4eb;border-color:#a8ddc2;color:#066344}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 15px}
+.toolbar span{font-size:13px;color:var(--muted)}
+select{border:1px solid var(--line);background:white;border-radius:10px;padding:10px;color:var(--ink);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column}
+.productvisual{height:132px;background:linear-gradient(135deg,#eef7f1,#e1f0e8);display:grid;place-items:center;font-size:57px;position:relative}
+.tag{position:absolute;top:10px;left:10px;background:#fff;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:800;color:var(--green)}
+.cardbody{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:15px}.muted{font-size:12px;color:var(--muted)}
+.price{font-size:21px;font-weight:850;color:var(--green);letter-spacing:-.5px}
+.storeline{font-size:12px;color:#47564e}
+.fresh{font-size:11px;color:#14754f;background:#eaf7ef;border-radius:7px;padding:6px 8px;display:inline-block;width:max-content}
+.actions{display:flex;gap:7px;margin-top:auto;padding-top:5px}
+.actions button{flex:1;border:0;border-radius:9px;padding:10px 7px;font-weight:750;font-size:12px;cursor:pointer}
+.primary{background:var(--green);color:white}.secondary{background:#edf4ef;color:#24513e}
+.empty{grid-column:1/-1;text-align:center;background:white;border:1px dashed #cbd9d0;border-radius:16px;padding:35px;color:var(--muted)}
+.notice{margin-top:22px;border:1px solid #f0dfb9;background:#fff9eb;border-radius:13px;padding:12px 14px;font-size:12px;color:#72551b;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted);font-size:12px}
+.modalback{position:fixed;inset:0;background:#10251dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal{background:white;border-radius:18px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 60px #0003}
+.modal h3{margin:0 0 8px}.modal p{font-size:13px;color:var(--muted);line-height:1.5}
+.modal input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:7px 0 12px;font-size:15px}
+.modal button{padding:11px 14px;border:0;border-radius:10px;font-weight:750;cursor:pointer}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}.hero{padding:23px}.toolbar{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){main{padding:16px 12px 40px}.grid{gap:9px}.cardbody{padding:11px}.productvisual{height:110px}.price{font-size:19px}.actions button{font-size:11px}}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#087f5b">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><div class="logo">⌕</div>Onde há?</div>
+  <div class="location">A tua região<b>São Tomé e Príncipe ▾</b></div>
+</div></header>
+<main>
+<section class="hero">
+ <div>
+  <h1>Encontra o que precisas.<br>Ao melhor preço.</h1>
+  <p>Descobre produtos, compara preços e encontra lojas sem perder tempo a percorrer a cidade.</p>
+  <div class="searchbox"><input id="search" type="search" placeholder="O que estás à procura? Ex.: arroz, óleo..." aria-label="Pesquisar produtos"><button id="searchBtn">Pesquisar</button></div>
+ </div>
+ <div class="hero-art">🛍️</div>
+</section>
+<div class="sectionhead"><div><h2>Explorar produtos</h2><p>Exemplos demonstrativos para testar a pesquisa.</p></div></div>
+<div class="filters" id="filters">
+ <button class="chip active" data-cat="Todos">Todos</button>
+ <button class="chip" data-cat="Alimentação">🍚 Alimentação</button>
+ <button class="chip" data-cat="Bebidas">🥤 Bebidas</button>
+ <button class="chip" data-cat="Higiene">🧴 Higiene</button>
+ <button class="chip" data-cat="Limpeza">🧹 Limpeza</button>
+</div>
+<div class="toolbar"><span id="count">A carregar produtos...</span>
+<select id="sort" aria-label="Ordenar produtos"><option value="recommended">Ordenar: Recomendados</option><option value="price">Menor preço</option><option value="name">Nome</option></select>
+</div>
+<section class="grid" id="products" aria-live="polite"></section>
+<div class="notice"><b>Nota sobre os dados:</b> esta versão é uma demonstração. Produtos, lojas, preços e disponibilidade são fictícios e não representam stock real. A informação real será ligada às lojas parceiras nas próximas fases.</div>
+</main>
+<footer>© 2026 Onde há? · Encontra. Compara. Compra.</footer>
+<div class="modalback" id="modal">
+ <div class="modal">
+  <h3 id="modalTitle">Pedir reserva</h3>
+  <p id="modalText">Esta é uma demonstração. A reserva real ficará disponível quando as lojas estiverem integradas.</p>
+  <input id="customerName" placeholder="O teu nome (opcional)">
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="secondary" id="closeModal">Fechar</button><button class="primary" id="confirmDemo">Continuar</button></div>
+ </div>
+</div>
+<script>
+const demoProducts=[
+ {id:1,name:"Arroz agulha 1 kg",cat:"Alimentação",emoji:"🍚",price:28,store:"Mercado Central (demonstração)",fresh:"Dado de exemplo",stock:"Disponibilidade simulada"},
+ {id:2,name:"Óleo alimentar 1 L",cat:"Alimentação",emoji:"🫒",price:42,store:"Mercearia Esperança (demonstração)",fresh:"Dado de exemplo",stock:"Disponibilidade simulada"},
+ {id:3,name:"Água mineral 1,5 L",cat:"Bebidas",emoji:"💧",price:15,store:"Loja do Bairro (demonstração)",fresh:"Dado de exemplo",stock:"Disponibilidade simulada"},
+ {id:4,name:"Leite em pó 400 g",cat:"Alimentação",emoji:"🥛",price:95,store:"Mercado Central (demonstração)",fresh:"Dado de exemplo",stock:"Disponibilidade simulada"},
+ {id:5,name:"Sabonete",cat:"Higiene",emoji:"🧼",price:18,store:"Mercearia Esperança (demonstração)",fresh:"Dado de exemplo",stock:"Disponibilidade simulada"},
+ {id:6,name:"Detergente 500 ml",cat:"Limpeza",emoji:"🧽",price:32,store:"Loja do Bairro (demonstração)",fresh:"Dado de exemplo",stock:"Disponibilidade simulada"},
+ {id:7,name:"Sumo 1 L",cat:"Bebidas",emoji:"🧃",price:38,store:"Mercado Central (demonstração)",fresh:"Dado de exemplo",stock:"Disponibilidade simulada"},
+ {id:8,name:"Açúcar 1 kg",cat:"Alimentação",emoji:"🧂",price:30,store:"Mercearia Esperança (demonstração)",fresh:"Dado de exemplo",stock:"Disponibilidade simulada"},
+ {id:9,name:"Papel higiénico",cat:"Higiene",emoji:"🧻",price:25,store:"Loja do Bairro (demonstração)",fresh:"Dado de exemplo",stock:"Disponibilidade simulada"}
+];
+let activeCategory="Todos";
+const productsEl=document.getElementById("products");
+const searchEl=document.getElementById("search");
+function render(){
+ const term=searchEl.value.trim().toLocaleLowerCase("pt");
+ let list=demoProducts.filter(p=>(activeCategory==="Todos"||p.cat===activeCategory)&&(`${p.name} ${p.cat} ${p.store}`).toLocaleLowerCase("pt").includes(term));
+ const sort=document.getElementById("sort").value;
+ if(sort==="price")list.sort((a,b)=>a.price-b.price);
+ if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"pt"));
+ document.getElementById("count").textContent=`${list.length} produto(s) encontrado(s)`;
+ productsEl.innerHTML=list.length?list.map(p=>`<article class="card">
+  <div class="productvisual"><span class="tag">${p.cat}</span>${p.emoji}</div>
+  <div class="cardbody"><h3>${p.name}</h3><div class="muted">${p.store}</div>
+  <div class="price">${p.price.toLocaleString("pt-PT")} STN</div>
+  <div class="fresh">ⓘ ${p.fresh}</div><div class="storeline">${p.stock}</div>
+  <div class="actions"><button class="secondary" onclick="showDetails(${p.id})">Detalhes</button><button class="primary" onclick="reserve(${p.id})">Reservar</button></div></div></article>`).join(""):`<div class="empty"><div style="font-size:34px">🔎</div><b>Não encontrámos esse produto.</b><p>Tenta outro nome ou escolhe uma categoria diferente.</p></div>`;
+}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("searchBtn").addEventListener("click",render);
+searchEl.addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+function openModal(title,text){document.getElementById("modalTitle").textContent=title;document.getElementById("modalText").textContent=text;document.getElementById("modal").style.display="flex"}
+function showDetails(id){const p=demoProducts.find(x=>x.id===id);openModal(p.name,`Categoria: ${p.cat}. Loja demonstrativa: ${p.store}. Preço de exemplo: ${p.price} STN. Não é uma oferta real.`)}
+function reserve(id){const p=demoProducts.find(x=>x.id===id);openModal("Pedido de reserva — demonstração",`Produto: ${p.name}. A reserva ainda não será enviada a uma loja. Na próxima fase ligaremos este botão ao sistema real de reservas.`)}
+document.getElementById("closeModal").onclick=()=>document.getElementById("modal").style.display="none";
+document.getElementById("confirmDemo").onclick=()=>{document.getElementById("modal").style.display="none";alert("Demonstração concluída. Ainda não foi criada nenhuma reserva real.")};
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.style.display="none"});
+render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((error) => {
+      console.warn("Modo offline indisponível:", error);
+    });
+  });
+}
+</script>
+</body></html>
